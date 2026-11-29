@@ -16,7 +16,7 @@ SNPlugins is meant to give you the opportunity to write code snippets that do th
 
 * Inserting an element via a config JSON Object (see below)
 * Hiding an element on the page
-* Access g\_form
+* Accessing g\_form
 * GET REST calls to retrieve data
 * Standardized console logging (Starts with "[SNPlugins]" so it's easier to find in the flood of messages)
 * Finding an element via the developer tools console
@@ -59,103 +59,10 @@ SNPlugins.onRouteChange(async () => {
 Your code goes after the if statement.
 
 
+#### API Documentation
 
-##### Adding an element
+[Full API documenation](docs/SNTools.md) is availalbe in the docs folder.
 
-To add an element to the form, use one of the SNPlugins.add functions
+#### Example Plugins
 
-
-
-* addInsideAfter
-  * Adds the element inside the flex at the end
-* addInsideBefore
-  * Adds the element inside the flex as the first element
-* addAfter
-  * Adds the element outside the flex after it
-* addBefore
-  * Adds the element outside the flex before it
-
-All of them take two parameters
-
-* selector
-  * The text string retrieved from SNPlugins.getWaitFor()
-* config
-  * A JSON object describing the element to add
-
-```
-config: {
-  timeout: number of milliseconds to search for selector before timing out,
-  id: The HTML id of the element to add,
-  tag: The HTML tag of the element to add (a, div, span...),
-  type: Set to "button" for buttons to keep them from submitting the form,
-  className: The HTML class of the element to add,
-  textContent: The text to place in the tag (can also be specified as textContext or text,
-  html: The HTML element's innerHTML,
-  title: The HTML element's title attribute
-  attrs: {
-  	key: value pairs of attributes
-  },
-  flexParent: true/false to place insideAfter or insideBefore elements inside the flex anyway
-}
-```
-
-`config` can also include any onaction (onclick, onchange, onmouseover...) a shown below.
-
-
-
-##### Examples
-
-This config creates a standard <a href> link to https://www.google.com
-```
-{
-   id: 'google\_link',
-   tag: 'a',
-   attrs : {
-     href: "https://www.google.com",
-     target: "\_blank"
-   },
-   className: 'navigation\_link action\_context default-focus-outline',
-   textContent: 'Google',
-}
-```
-
-
-
-This config creates a button that copies the sys\_id of the current record and shows how to add on onclick function
-
-
-
-```
-{
- id: 'my-copy-btn',
- type: 'button',
- className: 'btn btn-default',
- textContent: 'Copy SysID!',
- flexParent: true,
- onclick(e) {
-   const btn = e.currentTarget;
-   navigator.clipboard.writeText(record.sysId);
-   btn.textContent = 'Copied!';
-   setTimeout(() => {
-      btn.textContent = 'Copy SysID';
-   }, 1500);
-  }
-}
-```
-
-#### GET REST Calls
-The example below shows getting a single incident back via a REST call.
-```
-SNPlugins.onRouteChange(async () => {
-    try {
-        const record = SNPlugins.getRecord();
-        if (!record || record.isWorkspace) return;
-
-        let data = await SNPlugins.REST("/api/now/table/incident?sysparm_limit=1");
-        SNPlugins.console(JSON.stringify(data.result, null, 2));
-
-    } catch (e) {
-        SNPlugins.console(e.message, 'error');
-    }
-});
-```
+A few example plugins have been added to the [Plugins](./Plugins/) folder.  More plugins will come, and as/if plugins are contributed, they will be added there.
