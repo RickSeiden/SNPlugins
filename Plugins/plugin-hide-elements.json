@@ -1,0 +1,11 @@
+[
+  {
+    "id": "hide-elements",
+    "name": "Hide Elements",
+    "active": true,
+    "library": false,
+    "matchPattern": "service-now.com",
+    "code": "SNPlugins.onRouteChange(async () => {\n  const record = SNPlugins.getRecord();\n  if (!record) return;\n  \nSNPlugins.hideElement(\"#create_collab_chat\");\nSNPlugins.hideElement(\"#notificationFollowWidget\");\n});",
+    "css": ""
+  }
+]

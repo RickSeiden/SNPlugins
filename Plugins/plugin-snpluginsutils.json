@@ -1,0 +1,11 @@
+[
+  {
+    "id": "snpluginsutils",
+    "name": "SNPluginsUtils",
+    "active": true,
+    "library": true,
+    "matchPattern": "service-now.com",
+    "code": "window.SNPluginsUtils = class SNPluginsUtils {\n    isJSONObject(str) {\n        if (typeof str !== 'string') return false;\n\n        try {\n            const parsed = JSON.parse(str);\n            return typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed);\n        } catch (e) {\n            return false;\n        }\n    }\n\n    makeJSONFlagStyle() {\n        return 'font-size: 0.75em; ' +\n            'font-family: \"san-serif\"; ' +\n            'background-color:orange; ' +\n            'color: black; ' +\n            'margin-left: 5px; ' +\n            'padding: 2px;';\n    }\n}",
+    "css": ""
+  }
+]
