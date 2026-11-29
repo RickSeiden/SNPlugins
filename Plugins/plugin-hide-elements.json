@@ -5,7 +5,7 @@
     "active": true,
     "library": false,
     "matchPattern": "service-now.com",
-    "code": "SNPlugins.onRouteChange(async () => {\n  const record = SNPlugins.getRecord();\n  if (!record) return;\n  \nSNPlugins.hideElement(\"#create_collab_chat\");\nSNPlugins.hideElement(\"#notificationFollowWidget\");\n});",
+    "code": "SNPlugins.onRouteChange(async () => {\n    const record = SNPlugins.getRecord();\n    if (!record) return;\n\n    // Hide Discuss Button\n    SNPlugins.hideElement(\"#create_collab_chat\");\n\n    // Hide \"Your update set has been changed\" alert\n    const myalert = await SNPlugins.waitFor('div.now-grid-animate-outer');\n    if (myalert) {\n      \t// The alert was found.  Get the content of the alert.\n        const queryResult = SNPlugins.query('div.now-alert-content', myalert);\n      \t// Only hide the alert if it's about our update set\n        if (queryResult?.innerText.indexOf(\"Your current update set has been changed\") != -1) {\n            SNPlugins.hideElement(myalert);\n\n        }\n    }\n});",
     "css": ""
   }
 ]

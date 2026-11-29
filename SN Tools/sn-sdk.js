@@ -451,12 +451,18 @@
     async function hideElementAPI(selector, options = {}) {
         const opts = typeof options === 'number' ? { timeout: options } : (options || {});
         try {
-            const target = await waitForElement(selector, opts.timeout || 10000).catch(() => null);
-            if (!target) {
-                console.warn(`[SNPlugins] Target not found for selector: ${selector}`);
-                return null;
+            let target;
+            if (typeof selector === 'string') {
+                target = await waitForElement(selector, opts.timeout || 10000).catch(() => null);
+                if (!target) {
+                    console.warn(`[SNPlugins] Target not found for selector: ${selector}`);
+                    return null;
+                }
+            } else if (typeof selector === 'object') {
+                target=selector
+            } else {
+                throw new Error("Selector is not a string or object");
             }
-
             target.style.display = 'none';
 
             if (opts.persistent) {
@@ -473,6 +479,7 @@
             }
 
             return target;
+
         } catch (e) {
             console.log('[SNPlugins] hideElement error: ' + e.message);
             return null;
