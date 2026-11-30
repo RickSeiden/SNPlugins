@@ -1,0 +1,11 @@
+[
+  {
+    "id": "open-catalog-item",
+    "name": "Open Catalog Item",
+    "active": true,
+    "library": false,
+    "matchPattern": "service-now.com+sc_req_item.do,servicenowservices.com+sc_req_item.do",
+    "code": "SNPlugins.onRouteChange(async () => {\n    try {\n        const record = SNPlugins.getRecord();\n        if (!record || record.isWorkspace) return;\n        await SNPlugins.waitForLoaded();\n        const g_form = SNPlugins.g_form();\n      \tif (g_form.getValue(\"cat_item\")!=\"\"){\n      \t\n        SNPlugins.addAfter('#viewr\\\\.sc_req_item\\\\.cat_item', {\n            \"id\": \"cat_item_button\",\n            \"tag\": \"button\",\n            \"attrs\": {\n                \"style\": \"margin-left: 5px;\"\n            },\n          \t\"title\": \"[SNPlugins] Open Catalog Item\",\n            \"className\": \"btn btn-default btn-ref icon icon-form\",\n            onclick(e) {\n                window.open(\"/sc_cat_item.do?sysparm_query=sys_id=\" + g_form.getValue(\"cat_item\"), \"_blank\", \"\");\n            }\n        });\n        }\n    } catch (e) {\n\t\tSNPlugins.console(e.message,\"error\");\n    }\n});",
+    "css": ""
+  }
+]
