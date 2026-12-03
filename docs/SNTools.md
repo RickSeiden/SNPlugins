@@ -433,31 +433,6 @@ await SNPlugins.hideElement('.promo-banner');
 
 This waits for `.promo-banner` and hides it from view.
 
-Waits for the element matching `selector` and sets `target.style.display = "none"`.
-
-### Parameters
-
-
-| Name       | Type   | Description                                                 |
-| :--------- | :----- | :---------------------------------------------------------- |
-| `selector` | String | CSS selector for the element to hide.                       |
-| `timeout`  | Number | Optional wait timeout in milliseconds (defaults to`10000`). |
-
-### Returns
-
-
-| Type                         | Description                                                                     |
-| :--------------------------- | :------------------------------------------------------------------------------ |
-| Promise\<undefined \| null\> | Resolves after hiding the element, or`null` if the target element is not found. |
-
-### Example
-
-```javascript
-await SNPlugins.hideElement('.promo-banner');
-```
-
-This waits for `.promo-banner` and hides it from view.
-
 ---
 
 ## await SNPlugins.getToken()
