@@ -6,7 +6,7 @@ Adds to the right-click menu of a scripting field, such as the scripts in a busi
 ## plugin-hide-elements
 This is a demo of how to hide elements.  It currently hides the Discuss button and the notification that your update set is changed that you get after you change your update set.
 
-Other elements can be added to this script using [getWaitFor](../docs/SNTools.md#snpluginsgetwaitforel).
+Other elements can be added to this script using [getWaitFor](../docs/SNPlugins.md#snpluginsgetwaitforel).
 
 ## plugin-check-for-json and plugin-sncpluginutils
 These two combine quite a few elements.  `plugins-sncpluginutils` demonstrates the Library functionality of SNPlugins.  It's a weak use case for it, but it does show how you can build your own classes to reuse across multiple plugins.

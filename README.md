@@ -61,7 +61,7 @@ Your code goes after the if statement.
 
 #### API Documentation
 
-[Full API documenation](docs/SNTools.md) is availalbe in the docs folder.
+[Full API documenation](docs/SNPlugins.md) is availalbe in the docs folder.
 
 #### Example Plugins
 

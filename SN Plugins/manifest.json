@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "SNPlugins",
+  "version": "1.0.1",
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.service-now.com/*",
+	"*://*.servicenowservices.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    
+  },
+  "options_page": "options.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["sn-sdk.js"],
+      "matches": [
+		"*://*.service-now.com/*",
+		"*://*.servicenowservices.com/*"
+	  ]
+    }
+  ],
+  "icons": {
+	  "128": "SNPlugins-128.png",
+	  "48": "SNPlugins-48.png"
+  }
+}
