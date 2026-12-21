@@ -54,6 +54,7 @@ function initCodeEditors() {
     const commonConfig = {
         theme: 'dracula',
         lineNumbers: true,
+        indentUnit: 4,
         tabSize: 4,
         indentWithTabs: false,
         lineWrapping: true,
@@ -380,7 +381,7 @@ function createNewPluginDraft() {
         active: true,
         library: false,
         matchPattern: 'service-now.com',
-        code: 'SNPlugins.onRouteChange(async () => {\n  const record = SNPlugins.getRecord();\n  if (!record || record.isWorkspace) return;\n\n});',
+        code: 'SNPlugins.onRouteChange(async() => {\n    try {\n        const record = SNPlugins.getRecord();\n        if (!record || record.isWorkspace)\n            return;\n\n\n    } catch (e) {\n        SNPlugins.console("Error in plugin <name>: " + e.message, "error");\n    }\n});',
         css: ''
     };
 
